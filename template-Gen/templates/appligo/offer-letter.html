@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Offer Letter</title>
+  <style>
+    /* =============================
+       A4 PAGE LAYOUT
+    ============================== */
+    /* =============================
+   PRINT (A4 Download Fix)
+============================= */
+@media print {
+  body {
+    margin: 0;
+    -webkit-print-color-adjust: exact; /* PDF colors same रखें */
+  }
+  .preview-page {
+    width: 210mm;        /* A4 width */
+    min-height: 297mm;   /* A4 height */
+    margin: 0 auto;
+    box-shadow: none;    /* shadow हटाओ print में */
+    page-break-after: always;
+    padding: 25mm 22mm;  /* PDF जैसे margins */
+    background: #fff;
+  }
+  .preview-page:last-child {
+    page-break-after: auto;
+  }
+  .footer {
+    position: absolute;
+    bottom: 15mm;   /* हर पेज के bottom पर fix */
+    left: 0;
+    right: 0;
+    text-align: center; /* footer को pure center align */
+  }
+}
+
+    .offer-letter-doc {
+      background: #fff;
+      font-family: Calibri, Arial, sans-serif;
+      font-size: 11pt;
+      color: #000;
+    }
+    .offer-letter-doc .preview-page {
+      width: 21cm;           /* A4 width */
+      min-height: 29.7cm;    /* A4 height */
+      padding: 2.5cm 2.2cm;  /* PDF जैसा margin */
+      margin: 1rem auto;
+      position: relative;
+      box-shadow: 0 0 0.5cm rgba(0,0,0,0.1);
+      page-break-after: always;
+      box-sizing: border-box;
+      background: #fff;
+    }
+    .offer-letter-doc .preview-page:last-child { page-break-after: avoid; }
+
+    /* =============================
+       TEXT
+    ============================== */
+    .offer-letter-doc p {
+      margin-bottom: 1rem;
+      line-height: 1.5;
+      text-align: justify;
+    }
+    .offer-letter-doc h3 {
+      font-size: 13pt;
+      font-weight: bold;
+      text-decoration: underline;
+      margin: 1.8rem 0 1.2rem 0;
+      text-align: center;
+    }
+    .offer-letter-doc h4 {
+      font-size: 12pt;
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .offer-letter-doc .fw-bold { font-weight: bold; }
+    .offer-letter-doc .text-center { text-align: center; }
+    .offer-letter-doc .text-end { text-align: right; }
+    .offer-letter-doc .mb-0 { margin-bottom: 0; }
+    .offer-letter-doc .mb-1 { margin-bottom: 0.25rem; }
+    .offer-letter-doc .text-decoration-underline { text-decoration: underline; }
+
+    /* =============================
+       LOGO & WATERMARK
+    ============================== */
+    .offer-letter-doc .header-logo {
+      height: 150px;   /* PDF जैसा छोटा */
+      width: 300px;
+      margin-bottom: 1rem;
+      object-fit: contain;
+    }
+    .offer-letter-doc .watermark {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.15;   /* PDF जैसा faint */
+      z-index: 0;
+      pointer-events: none;
+      width: 75%;
+    }
+
+    /* =============================
+       FOOTER
+    ============================== */
+    .offer-letter-doc .footer {
+      position: absolute;
+      bottom: 1.2cm;
+      left: 2.2cm;
+      right: 2.2cm;
+      font-size: 9pt;
+      color: #444;
+    }
+    .offer-letter-doc .footer hr {
+      border: none;
+      height: 1px;
+      background-color: #003399; /* PDF जैसी blue line */
+      margin-bottom: 0.5rem;
+    }
+    .offer-letter-doc .footer-content {
+      display:flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .offer-letter-doc .footer-center { text-align: center; flex-grow: 1; }
+    .offer-letter-doc .footer-right { text-align: right; min-width: 80px; }
+
+    /* =============================
+       TABLE
+    ============================== */
+    .offer-letter-doc .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10pt;
+      border: 1px solid #444;
+      margin-top: 1rem;
+    }
+    .offer-letter-doc .table th, .offer-letter-doc .table td {
+      border: 1px solid #444;
+      padding: 0.4rem 0.6rem;
+      text-align: left;
+    }
+    .offer-letter-doc .table thead th {
+      background: #f5f5f5;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="preview-document offer-letter-doc">
+
+  <!-- PAGE 1 -->
+  <div class="preview-page">
+    <img src="assets/img/appligo/watermark.png" class="watermark" alt="Watermark">
+    <img src="assets/img/appligo/logo.png" class="header-logo" alt="Company Logo">
+
+    <p class="text-end">Date: - <span data-field="LETTER_DATE">[LETTER_DATE]</span></p>
+
+    <div style="margin-top: 1rem;">
+      <p class="mb-0">To,</p>
+      <p class="fw-bold mb-0"><span data-field="EMPLOYEE_NAME">[EMPLOYEE_NAME]</span></p>
+      <p><span data-field="EMPLOYEE_ADDRESS">[EMPLOYEE_ADDRESS]</span></p>
+    </div>
+
+    <h3>Letter of Offer</h3>
+
+    <p><span class="fw-bold">Dear <span data-field="EMPLOYEE_FIRST_NAME">[EMPLOYEE_FIRST_NAME]</span></span>,</p>
+    <p>We are delighted to welcome you to AppliGo Technosoft Pvt. Ltd. and confirm your appointment as a <span class="fw-bold" data-field="DESIGNATION">[DESIGNATION]</span> – <span class="fw-bold" data-field="LEVEL">[LEVEL]</span>, effective <span class="fw-bold" data-field="JOINING_DATE">[JOINING_DATE]</span>.</p>
+    <p>This offer is being made with the expectation that you will bring your skills, experience, and dedication to contribute to the growth of our company. Your association with AppliGo will be guided by the company’s vision, policies, and business requirements, and we look forward to your valuable contribution in strengthening our team and driving innovation.</p>
+    <p>Your Annual Cost to Company (CTC) will be INR <span class="fw-bold" data-field="ANNUAL_CTC">[ANNUAL_CTC]</span> with a detailed breakup of your compensation provided in Annexure A. Salary will be payable on or before the 10th of every month, subject to statutory deductions and applicable tax laws. In case of overseas deputation, your compensation structure may be revised in accordance with company policies and the nature of assignment.</p>
+    <p>You are required to join us on or before <span class="fw-bold" data-field="JOINING_DATE_2">[JOINING_DATE]</span>. At the time of joining, you will need to submit copies of your educational certificates, work experience letters (if applicable), a relieving letter and last drawn salary proof from your previous employer (if applicable), along with recent passport-size photographs. Your employment will be subject to successful completion of background verification as per company standards.</p>
+    <p>Your initial work location will be Pune. Depending on business requirements, you may be assigned to other company offices, client sites, or partner locations in India or abroad. The standard working hours will be from 9:30 AM to 6:30 PM, Monday to Friday, with breaks as per policy. During your employment, you will be expected to comply with all company policies, procedures, and the code of conduct as applicable from time to time.</p>
+    <p>We request you to confirm your acceptance of this offer by replying to this letter or email on/before the date of joining. If confirmation is not received within this period, the offer will be considered void.</p>
+    <p>This offer is being made to you in good faith, and we are confident that your skills and dedication will help build a long-term and mutually rewarding relationship. We look forward to welcoming you to the AppliGo family and wish you success in your journey with us.</p>
+
+    <div class="footer">
+      <hr>
+      <div class="footer-content">
+        <div class="footer-center">
+          <p class="fw-bold mb-0">APPLIGO TECHNOSOFT PRIVATE LIMITED</p>
+          <p class="mb-1">| www.appligo.in | e-mail: contact@appligo.in | CIN NO.: U62013PN2025PTC241248</p>
+        </div>
+        <div class="footer-right"><p>Page 1 of 2</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="preview-page">
+    <img src="assets/img/appligo/watermark.png" class="watermark" alt="Watermark">
+    <img src="assets/img/appligo/logo.png" class="header-logo" alt="Company Logo">
+
+    <h3 style="margin-top: 2rem;">ANNEXURE ‘A’</h3>
+    <h4>Statement of Gross Wages</h4>
+
+    <div style="margin-bottom: 1rem;">
+      <p class="mb-1"><strong>Name:</strong> <span data-field="EMPLOYEE_NAME_2">[EMPLOYEE_NAME]</span></p>
+      <p class="mb-1"><strong>Aadhar ID No.:</strong> <span data-field="AADHAR_NO">[AADHAR_NO]</span></p>
+      <p class="mb-1"><strong>Date of Joining:</strong> <span data-field="JOINING_DATE_3">[JOINING_DATE]</span></p>
+      <p class="mb-1"><strong>Designation:</strong> <span data-field="DESIGNATION_2">[DESIGNATION]</span></p>
+      <p class="mb-1"><strong>Level:</strong> <span data-field="LEVEL_2">[LEVEL]</span></p>
+    </div>
+
+    <table class="table" id="salaryBreakupTable"></table>
+
+    <div style="font-size: 9pt; margin-top: 1rem;">
+      <p class="mb-1">All matters relating to compensation are <strong>STRICTLY CONFIDENTIAL</strong> and any breach of this may result in immediate termination of services.</p>
+      <ul style="padding-left: 20px; margin-top: 0.5rem;">
+        <li>Deductions of Provident Fund, Professional Tax, Income Tax etc. will vary based on Salary Scale & shall be as per the relevant laws/rules in force.</li>
+        <li>Rate of TDS is subject to Declaration & submission of related information & documents by employee.</li>
+      </ul>
+    </div>
+
+    <div style="margin-top: 2rem; display: flex; justify-content: space-between;">
+      <div style="width: 48%;">
+        <p>Sincerely,</p>
+        <p class="fw-bold">For AppliGo Technosoft Pvt. Ltd.</p>
+        <p style="margin-top: 1rem;" class="fw-bold">Rajesh Mathe<br>CEO</p>
+      </div>
+      <div style="width: 48%;">
+        <p class="fw-bold">Acceptance of Offer</p>
+        <div style="height: 1rem; border-bottom: 1px solid #ccc;"></div>
+        <p style="margin-top: 0.1rem;">Sign</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <hr>
+      <div class="footer-content">
+        <div class="footer-center">
+          <p class="fw-bold mb-0">APPLIGO TECHNOSOFT PRIVATE LIMITED</p>
+          <p class="mb-1">| www.appligo.in | e-mail: contact@appligo.in | CIN NO.: U62013PN2025PTC241248</p>
+        </div>
+        <div class="footer-right"><p>Page 2 of 2</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const placeholders = [ 'LETTER_DATE','EMPLOYEE_NAME','EMPLOYEE_ADDRESS','EMPLOYEE_FIRST_NAME','DESIGNATION','LEVEL','JOINING_DATE','ANNUAL_CTC','AADHAR_NO','BASIC_PM','DA_PM','HRA_PM','CONVEYANCE_PM','LTA_PM','BONUS_PM','SPECIAL_PM','PF_COMP_PM','PF_EMP_PM','PROF_TAX_PM' ];
+  const formContainer = document.getElementById('formContainer');
+
+  function generateForm() {
+    if (!formContainer) return;
+    formContainer.innerHTML = '';
+    placeholders.forEach(p => {
+      const id = p.toLowerCase();
+      const label = id.replace(/_/g,' ').replace(/\b\w/g,l=>l.toUpperCase());
+      const inputType = id.includes('date') ? 'date' : (id.includes('pm')||id.includes('ctc')) ? 'number' : 'text';
+      formContainer.innerHTML += `<label for="${id}" class="form-label">${label}</label><input type="${inputType}" class="form-control form-control-sm" id="${id}" data-id="${p}">`;
+    });
+  }
+
+  function updatePreview() {
+    const values = {};
+    placeholders.forEach(p => {
+      const input = document.getElementById(p.toLowerCase());
+      values[p] = input ? input.value : '';
+    });
+
+    const formatCurrency = num => isNaN(num) ? '0.00' : num.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const pNum = {}; for(const key in values) pNum[key] = parseFloat(values[key])||0;
+
+    const gross_pm = pNum.BASIC_PM+pNum.DA_PM+pNum.HRA_PM+pNum.CONVEYANCE_PM+pNum.LTA_PM+pNum.BONUS_PM+pNum.SPECIAL_PM;
+    const ctc_pm = gross_pm+pNum.PF_COMP_PM;
+    const ded_total_pm = pNum.PF_EMP_PM+pNum.PROF_TAX_PM;
+    const in_hand_pm = gross_pm-ded_total_pm;
+
+    const calc = {
+      BASIC_PA:pNum.BASIC_PM*12, DA_PA:pNum.DA_PM*12, HRA_PA:pNum.HRA_PM*12,
+      CONVEYANCE_PA:pNum.CONVEYANCE_PM*12, LTA_PA:pNum.LTA_PM*12, BONUS_PA:pNum.BONUS_PM*12,
+      SPECIAL_PA:pNum.SPECIAL_PM*12, PF_COMP_PA:pNum.PF_COMP_PM*12, PF_EMP_PA:pNum.PF_EMP_PM*12,
+      PROF_TAX_PA:pNum.PROF_TAX_PM*12, GROSS_PM:gross_pm, GROSS_PA:gross_pm*12,
+      CTC_PM:ctc_pm, CTC_PA:ctc_pm*12, SUBTOTAL_PM:ded_total_pm, SUBTOTAL_PA:ded_total_pm*12,
+      INHAND_PM:in_hand_pm, INHAND_PA:in_hand_pm*12
+    };
+
+    const table=document.getElementById('salaryBreakupTable');
+    if(table){
+      table.innerHTML=`
+        <thead><tr><th colspan="3">Salary Breakup</th></tr><tr><th>Components</th><th>Per Month</th><th>Per Annum</th></tr></thead>
+        <tbody>
+          <tr><td>Basic</td><td>${formatCurrency(pNum.BASIC_PM)}</td><td>${formatCurrency(calc.BASIC_PA)}</td></tr>
+          <tr><td>DA</td><td>${formatCurrency(pNum.DA_PM)}</td><td>${formatCurrency(calc.DA_PA)}</td></tr>
+          <tr><td>HRA</td><td>${formatCurrency(pNum.HRA_PM)}</td><td>${formatCurrency(calc.HRA_PA)}</td></tr>
+          <tr><td>Conveyance Allowance</td><td>${formatCurrency(pNum.CONVEYANCE_PM)}</td><td>${formatCurrency(calc.CONVEYANCE_PA)}</td></tr>
+          <tr><td>LTA</td><td>${formatCurrency(pNum.LTA_PM)}</td><td>${formatCurrency(calc.LTA_PA)}</td></tr>
+          <tr><td>Performance Bonus</td><td>${formatCurrency(pNum.BONUS_PM)}</td><td>${formatCurrency(calc.BONUS_PA)}</td></tr>
+          <tr><td>Special Allowance</td><td>${formatCurrency(pNum.SPECIAL_PM)}</td><td>${formatCurrency(calc.SPECIAL_PA)}</td></tr>
+          <tr><td><b>Gross Salary</b></td><td>${formatCurrency(calc.GROSS_PM)}</td><td>${formatCurrency(calc.GROSS_PA)}</td></tr>
+          <tr><td>PF (Company Contribution)</td><td>${formatCurrency(pNum.PF_COMP_PM)}</td><td>${formatCurrency(calc.PF_COMP_PA)}</td></tr>
+          <tr><td><b>CTC</b></td><td>${formatCurrency(calc.CTC_PM)}</td><td>${formatCurrency(calc.CTC_PA)}</td></tr>
+        </tbody>
+        <thead><tr><th colspan="3">Deductions</th></tr></thead>
+        <tbody>
+          <tr><td>PF (Employee Contribution)</td><td>${formatCurrency(pNum.PF_EMP_PM)}</td><td>${formatCurrency(calc.PF_EMP_PA)}</td></tr>
+          <tr><td>Professional Tax</td><td>${formatCurrency(pNum.PROF_TAX_PM)}</td><td>${formatCurrency(calc.PROF_TAX_PA)}</td></tr>
+          <tr><td><b>Sub Total</b></td><td>${formatCurrency(calc.SUBTOTAL_PM)}</td><td>${formatCurrency(calc.SUBTOTAL_PA)}</td></tr>
+          <tr><td><b>In Hand</b></td><td>${formatCurrency(calc.INHAND_PM)}</td><td>${formatCurrency(calc.INHAND_PA)}</td></tr>
+        </tbody>`;
+    }
+
+    document.querySelectorAll('[data-field]').forEach(span=>{
+      const key=span.dataset.field; const cleanKey=key.replace(/_\d/,'');
+      span.textContent=values[cleanKey]||`[${key}]`;
+    });
+  }
+
+  generateForm();
+  if(formContainer){
+    formContainer.addEventListener('keyup',updatePreview);
+    formContainer.addEventListener('change',updatePreview);
+  }
+  updatePreview();
+})();
+</script>
+</body>
+</html>
